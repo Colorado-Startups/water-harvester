@@ -1,0 +1,91 @@
+name: voice-check
+
+# Deterministic voice gate on changed prose in pull requests.
+# Calls .claude/hooks/pm-check-voice.sh so local hooks and CI share one definition.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  voice-check:
+    name: voice-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Voice gate on changed prose
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -uo pipefail
+          HOOK=".claude/hooks/pm-check-voice.sh"
+          if [ ! -r "$HOOK" ]; then
+            echo "Voice hook not found; nothing to check." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if [ -n "${BASE_SHA:-}" ]; then
+            range=("$BASE_SHA" HEAD)
+          else
+            range=(HEAD~1 HEAD)
+          fi
+
+          files=()
+          while IFS= read -r -d '' path; do
+            lower="$(printf '%s' "$path" | tr '[:upper:]' '[:lower:]')"
+            case "$lower" in
+              *.md|*.mdx|*.txt) files+=("$path") ;;
+            esac
+          done < <(git -c core.quotePath=false diff --name-only -z --diff-filter=ACM "${range[@]}")
+
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No changed prose files in this pull request." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "### Voice gate"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          status=0
+          out="$(bash "$HOOK" "${files[@]}" 2>&1)" || status=$?
+
+          if [ -z "$out" ]; then
+            echo "Clean. No findings on the changed prose." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo '```'
+            printf '%s\n' "$out"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$status" -eq 1 ]; then
+            {
+              echo
+              echo 'A FAIL finding reached a pull request. Enable local hooks with: `git config core.hooksPath .githooks`'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          printf '%s\n' "$out"
+          if [ "$status" -eq 1 ]; then
+            echo "voice-check: a FAIL finding blocks this pull request; details are in the job summary."
+            exit 1
+          fi
+          echo "voice-check: warnings only, advisory; details are in the job summary."

@@ -1,0 +1,10 @@
+# Files the voice gate skips, and why.
+# Format: one shell glob per line relative to the repository root.
+# pm-check-voice.sh --self-test verifies every pattern matches at least one real file.
+
+# Adapted third-party Contributor Covenant 3.0 text.
+CODE_OF_CONDUCT.md
+
+# Third-party license texts. Not ours to edit.
+LICENSE
+LICENSES/*.txt
