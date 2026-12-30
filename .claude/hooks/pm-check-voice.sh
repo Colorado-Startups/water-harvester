@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Photon Computer voice gate, in one place.
+# Water Harvester voice gate, in one place.
 #
 # This script is the single definition of the mechanical voice check. Its call
 # sites, as actually wired:
