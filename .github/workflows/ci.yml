@@ -19,6 +19,8 @@ jobs:
     with:
       short: |
         python3 04_tools/voice_lint.py --self-test
+        python3 04_tools/check_repo_integrity.py --self-test
+        python3 04_tools/check_repo_integrity.py
         bash .claude/hooks/pm-check-voice.sh --self-test
         bash .claude/hooks/pm-guard-bypass.sh --self-test
         bash .githooks/pre-commit --self-test
