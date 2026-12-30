@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
   BOARD["Project Board #71<br/>8 mini-plan cards"] --> PR["Branch + Signed Commit<br/>CI + Pinned-SHA Review"]
-  ISSUES["GitHub Issues (Off-Board)<br/>#7 open"] --> PR
+  ISSUES["GitHub Issues (Off-Board)<br/>0 open (#7 closed)"] --> PR
   PR --> DONE["Merged to main<br/>Wiki + Pages"]
 ```
 
@@ -21,15 +21,17 @@ flowchart LR
   - Physical v0.1 bench demonstrator and open test protocol
 - **2 Ideas (`P2`):** Contribution templates, integrity gate, and region cross-links; Wiki mirror sync and contributor onboarding walkthrough
 
-## Open bounded issues (off-board)
+## Closed bounded issues (off-board)
 
-| Issue | Scope |
-| --- | --- |
-| [#7](https://github.com/Colorado-Startups/water-harvester/issues/7) | Enable GitHub Pages (`Actions` source) once `viewer/` PR merges (addressed by branch `feat/launch-blockers-viewer-and-specs`) |
+No open bounded issues. Recently closed:
 
-## In-flight pull request
+| Issue | Scope | Status |
+| --- | --- | --- |
+| [#7](https://github.com/Colorado-Startups/water-harvester/issues/7) | Enable GitHub Pages (`Actions` source) once `viewer/` PR merges | Closed (2026-12-30 via [PR #11](https://github.com/Colorado-Startups/water-harvester/pull/11)) |
 
-- **`feat/launch-blockers-viewer-and-specs`:** Adds `01_vision/`, `02_challenges/` (`CH-01` to `CH-10`), `03_hardware/` (`harvester_envelopes.py`, `sorbent_cycle_sim.py`), `05_3d_vision/` (`generate_harvester_scenes.py`, `provenance.json`), zero-CDN Three.js `viewer/`, `.github/workflows/pages.yml`, MIT Three.js license notice, and CI dry-run/self-test steps (`Closes #7`).
+## Shipped pull requests
+
+- **[PR #11](https://github.com/Colorado-Startups/water-harvester/pull/11) (`62cc2a9e`, merged 2026-12-30):** Added `01_vision/`, `02_challenges/` (`CH-01` to `CH-10`), `03_hardware/` (`harvester_envelopes.py`, `sorbent_cycle_sim.py`), and `05_3d_vision/` (`generate_harvester_scenes.py`, `provenance.json`). Also shipped zero-CDN Three.js `viewer/`, `.github/workflows/pages.yml`, MIT Three.js license notice, and CI dry-run/self-test steps. Closed [#7](https://github.com/Colorado-Startups/water-harvester/issues/7).
 
 ## Community links
 
