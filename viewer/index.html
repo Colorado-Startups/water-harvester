@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Water Harvester | Interactive 3D Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23001970'/%3E%3Ccircle cx='16' cy='18' r='8' fill='%2338BDF8'/%3E%3Cpath d='M16 5 L22.5 14.5 H9.5 Z' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <meta name="description" content="Explore the open-source Water Harvester architecture across Aqua Pod, Aqua Array, and Aqua Station tiers.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest" aria-hidden="true"></div>
+      <div>
+        <h1>Water Harvester</h1>
+        <p class="subtitle">Zeolite Plateau · 0.63 kWh (2.26 MJ) latent-heat floor per liter condensed</p>
+      </div>
+    </div>
+
+    <nav class="form-switcher" aria-label="Harvester tier selector" role="tablist">
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-form="pod">Aqua Pod</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-form="array">Aqua Array</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-form="station">Aqua Station</button>
+    </nav>
+
+    <div class="top-links">
+      <a href="https://github.com/Colorado-Startups/water-harvester" class="link-btn">GitHub</a>
+      <a href="https://github.com/Colorado-Startups/water-harvester/wiki" class="link-btn">Wiki</a>
+      <a href="https://github.com/Colorado-Startups/water-harvester/discussions" class="link-btn accent">Join</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewport-wrap" aria-label="Interactive 3D water harvester viewport">
+      <canvas id="scene-canvas" tabindex="0" aria-label="3D model canvas. Drag to rotate, scroll to zoom, or click subsystems below."></canvas>
+
+      <div class="hud-top">
+        <span id="form-badge" class="badge">Aqua Pod · Track A Dry-Air Potable · 10% to 20% RH</span>
+        <span id="clock-badge" class="badge badge-clock">Clock 1 to 2 · Sub-$500 Bench Rig Track</span>
+      </div>
+
+      <div class="controls-bar" role="region" aria-label="3D viewer controls">
+        <label class="slider-group" for="explode-range">
+          <span>Explode</span>
+          <input id="explode-range" type="range" min="0" max="100" value="18" aria-label="Exploded assembly amount">
+          <span id="explode-value" class="mono">18%</span>
+        </label>
+        <button type="button" id="toggle-pulses" class="ctrl-btn" aria-pressed="true">Pulses: On</button>
+        <button type="button" id="reset-camera" class="ctrl-btn">Reset view</button>
+      </div>
+    </section>
+
+    <aside class="sidebar" aria-label="Subsystems and open engineering challenges">
+      <section class="panel">
+        <h2>Click a subsystem</h2>
+        <p class="hint">Highlight any layer in the harvester assembly to inspect its thermodynamic role, clock, and linked challenge.</p>
+        <div id="subsystem-list" class="sub-list"></div>
+      </section>
+
+      <section class="panel detail-panel" id="detail-panel" aria-live="polite">
+        <p class="eyebrow" id="detail-clock">Clock 1 / 2 / 3</p>
+        <h2 id="detail-title">Sorbent Bed Cartridge</h2>
+        <p id="detail-body">Every dry-air tier shares the same solar sorbent cartridge envelope. Switch tiers above or click a subsystem to compare Track A potable capture with isolated Track B zero-liquid-discharge brine cleanup.</p>
+        <dl class="metrics" id="detail-metrics">
+          <div><dt>Target / Floor</dt><dd id="detail-goal">1 to 3 L/kg/day baseline</dd></div>
+          <div><dt>Challenge</dt><dd id="detail-challenge">CH-03</dd></div>
+        </dl>
+        <a id="detail-link" class="detail-cta" href="https://github.com/Colorado-Startups/water-harvester/blob/main/02_challenges/CH-03_food_safe_zeolite_and_hydrogel_durability.md">View challenge spec</a>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div>a Colorado Startups project</div>
+    <div>A joint effort with Colorado Compute</div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

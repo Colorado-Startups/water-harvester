@@ -25,7 +25,11 @@ flowchart LR
 
 | Issue | Scope |
 | --- | --- |
-| [#7](https://github.com/Colorado-Startups/water-harvester/issues/7) | Enable GitHub Pages (`Actions` source) once `viewer/` PR merges |
+| [#7](https://github.com/Colorado-Startups/water-harvester/issues/7) | Enable GitHub Pages (`Actions` source) once `viewer/` PR merges (addressed by branch `feat/launch-blockers-viewer-and-specs`) |
+
+## In-flight pull request
+
+- **`feat/launch-blockers-viewer-and-specs`:** Adds `01_vision/`, `02_challenges/` (`CH-01` to `CH-10`), `03_hardware/` (`harvester_envelopes.py`, `sorbent_cycle_sim.py`), `05_3d_vision/` (`generate_harvester_scenes.py`, `provenance.json`), zero-CDN Three.js `viewer/`, `.github/workflows/pages.yml`, MIT Three.js license notice, and CI dry-run/self-test steps (`Closes #7`).
 
 ## Community links
 

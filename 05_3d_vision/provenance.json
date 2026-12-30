@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "asset": "05_3d_vision/blender/generate_harvester_scenes.py",
+      "tool": "Blender 4.x Python (procedural)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original procedural geometry script built for Colorado-Startups/water-harvester using the #001970 navy floor palette across aqua_pod, aqua_array, and aqua_station."
+    },
+    {
+      "asset": "03_hardware/mechanical_cad/harvester_envelopes.py",
+      "tool": "build123d (parametric CAD-as-code)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original parametric mechanical envelope definitions for sorbent_cartridge, aqua_pod, aqua_array, and aqua_station with Track A and Track B physical separation."
+    },
+    {
+      "asset": "03_hardware/psychrometrics/sorbent_cycle_sim.py",
+      "tool": "Python standard library (psychrometric simulation)",
+      "license": "CC0-1.0 OR 0BSD",
+      "ai_generated": false,
+      "source_notes": "Original Tetens/Magnus vapor-pressure calculator and first-law latent-heat floor checker (>= 2.26 MJ/L) modeling Zeolite 13X, MOF-303, and hydrogel sorption baselines."
+    }
+  ]
+}
