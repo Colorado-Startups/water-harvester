@@ -269,7 +269,7 @@ def self_test() -> int:
             if not scan_external_cdn(bad_cdn, "viewer/index.html"):
                 failures.append(f"did not catch external CDN: {bad_cdn}")
 
-        if scan_external_cdn('<a href="https://github.com/Colorado-Startups/geothermal-reactor">Repo</a>', "viewer/index.html"):
+        if scan_external_cdn('<a href="https://github.com/Colorado-Startups/water-harvester">Repo</a>', "viewer/index.html"):
             failures.append("false positive on GitHub repo link")
 
         # Invalid UTF-8 in viewer must report FAIL, not crash

@@ -5,7 +5,7 @@
 ```mermaid
 flowchart LR
   BOARD["Project Board #71<br/>8 mini-plan cards"] --> PR["Branch + Signed Commit<br/>CI + Pinned-SHA Review"]
-  ISSUES["GitHub Issues (Off-Board)<br/>#6, #7 open"] --> PR
+  ISSUES["GitHub Issues (Off-Board)<br/>#7 open"] --> PR
   PR --> DONE["Merged to main<br/>Wiki + Pages"]
 ```
 
