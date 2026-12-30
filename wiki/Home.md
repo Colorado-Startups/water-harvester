@@ -1,6 +1,8 @@
 # Water Harvester Wiki
 
-Welcome to the community wiki for **Water Harvester**, the open-source joint project of **[Zeolite Plateau](https://github.com/Colorado-Startups/zeolite-plateau)**.
+Welcome to the community wiki for **Water Harvester**, the open-source joint project of **[Zeolite Plateau](https://github.com/Colorado-Startups/zeolite-plateau)** ([`zeolite-plateau.coloradostartups.org`](https://zeolite-plateau.coloradostartups.org)).
+
+*Synced 2026-12-30 with Brand `v6.1.0` and Decision 152.*
 
 ## Navigation
 
