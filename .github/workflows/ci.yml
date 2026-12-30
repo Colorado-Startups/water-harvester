@@ -24,3 +24,8 @@ jobs:
         bash .claude/hooks/pm-check-voice.sh --self-test
         bash .claude/hooks/pm-guard-bypass.sh --self-test
         bash .githooks/pre-commit --self-test
+        python3 -m py_compile 03_hardware/mechanical_cad/harvester_envelopes.py 03_hardware/psychrometrics/sorbent_cycle_sim.py 05_3d_vision/blender/generate_harvester_scenes.py
+        python3 03_hardware/mechanical_cad/harvester_envelopes.py --dry-run
+        python3 03_hardware/psychrometrics/sorbent_cycle_sim.py --dry-run
+        python3 03_hardware/psychrometrics/sorbent_cycle_sim.py --self-test
+        python3 05_3d_vision/blender/generate_harvester_scenes.py --dry-run

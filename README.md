@@ -16,11 +16,22 @@ flowchart LR
 
 | Resource | Link |
 | --- | --- |
+| Live 3D Explorer (GitHub Pages) | [Open Explorer](https://colorado-startups.github.io/water-harvester/) |
 | Project Board (mini-plan cards) | [Open Board](https://github.com/orgs/Colorado-Startups/projects/71) |
 | Discussions (ideas, Q&A, showcases) | [Discussions](https://github.com/Colorado-Startups/water-harvester/discussions) |
 | Starter Issues (bugs and quick fixes) | [Issues](https://github.com/Colorado-Startups/water-harvester/issues) |
 | Wiki (mirrored from `wiki/`) | [Wiki](https://github.com/Colorado-Startups/water-harvester/wiki) |
 | Parent region repository | [Colorado-Startups/zeolite-plateau](https://github.com/Colorado-Startups/zeolite-plateau) |
+
+## Repository map
+
+| Folder | Contents |
+| --- | --- |
+| [`01_vision/`](01_vision/architecture.md) | Shared architecture, Three-Clock roadmap, verified research atlas, and fiction-only inspirations |
+| [`02_challenges/`](02_challenges/README.md) | Open physics and engineering challenges (`CH-01` to `CH-10`) |
+| [`03_hardware/`](03_hardware/mechanical_cad/README.md) | Parametric `build123d` CAD envelopes and stdlib psychrometric simulator (`>= 2.26 MJ/L` floor) |
+| [`05_3d_vision/`](05_3d_vision/README.md) | Procedural Blender scene script and asset `provenance.json` ledger |
+| [`viewer/`](viewer/index.html) | Zero-CDN interactive Three.js 3D Explorer deployed via `.github/workflows/pages.yml` |
 
 ## Scaling tiers (Three-Clock roadmap)
 
@@ -42,7 +53,9 @@ Colorado and Gunnison river confluence, Colorado Mesa University Ruth Powell Hut
 - Keep dry-air drinking-water capture separate from bulk agricultural/municipal zero-waste solar desalination of salty Mancos Shale and Colorado River runoff.
 - Credit MIT (Prof. Evelyn Wang lab), UC Berkeley (MOF-303), UT Austin (hygroscopic hydrogels), and USGS Shiklomanov estimates accurately.
 
-## Starter open challenges
+## Open challenges (`CH-01` to `CH-10`)
+
+See the full catalog and dependency graph in [`02_challenges/README.md`](02_challenges/README.md).
 
 | ID | Focus area | Status |
 | --- | --- | --- |
