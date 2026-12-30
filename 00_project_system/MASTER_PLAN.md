@@ -1,7 +1,7 @@
 # Water Harvester Master Plan
 
 - **Initialized:** 2026-12-27
-- **Region:** [Zeolite Plateau](https://github.com/Colorado-Startups/zeolite-plateau) *(formerly Helios Mesa)*
+- **Region:** [Zeolite Plateau](https://github.com/Colorado-Startups/zeolite-plateau) (live hub [`zeolite-plateau.coloradostartups.org`](https://zeolite-plateau.coloradostartups.org))
 - **Project Board:** https://github.com/orgs/Colorado-Startups/projects/71
 - **Bench demonstrator goal:** Sub-$500 open-source Grand Junction benchtop solar zeolite test rig with logged liters/day, RH, and solar-irradiance telemetry.
 - **Licensing:** CC0 1.0 (content/CAD/3D) and CC0 1.0 OR 0BSD (code)

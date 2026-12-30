@@ -2,7 +2,7 @@
 
 Open-source community Water Harvester blueprints: solar-driven zeolite, MOF, and hydrogel atmospheric water harvesting plus zero-waste brine cleanup across 3 tiers (Aqua Pod, Aqua Array, Aqua Station).
 
-Home region: **[Zeolite Plateau](https://github.com/Colorado-Startups/zeolite-plateau)** *(formerly Helios Mesa)*.
+Home region: **[Zeolite Plateau](https://github.com/Colorado-Startups/zeolite-plateau)** ([`zeolite-plateau.coloradostartups.org`](https://zeolite-plateau.coloradostartups.org)).
 
 ```mermaid
 flowchart LR
